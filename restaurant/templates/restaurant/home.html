@@ -1,0 +1,30 @@
+{% extends "restaurant/base.html" %}
+{% load static %}
+
+{% block title %}Spice Courtyard | Home{% endblock %}
+
+{% block content %}
+<section class="banner">
+  <img src="{% static 'restaurant/images/banner.png' %}" alt="Spice Courtyard dining banner">
+  <div class="banner-overlay">
+    <h2>Slow-Roasted Spices, Fresh Off the Griddle</h2>
+    <p>Hand-ground masalas, coastal seafood, and crisp appams served daily.</p>
+    <a class="btn" href="{% url 'restaurant:menu' %}">Explore Menu</a>
+  </div>
+</section>
+
+<section class="grid-3">
+  <article class="card">
+    <h3>Seasonal Kitchen</h3>
+    <p>Whole spices roasted each morning alongside produce from Chengalpattu farms.</p>
+  </article>
+  <article class="card">
+    <h3>Courtyard Seating</h3>
+    <p>Open-veranda tables for family dinners, quick tiffin lunches, and filter coffee.</p>
+  </article>
+  <article class="card">
+    <h3>Opening Hours</h3>
+    <p>Tue&ndash;Sun: 12:00 PM &ndash; 3:30 PM &amp; 6:30 PM &ndash; 10:30 PM. Closed Mondays.</p>
+  </article>
+</section>
+{% endblock %}

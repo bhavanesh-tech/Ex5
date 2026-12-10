@@ -1,0 +1,29 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}Spice Courtyard | Menu{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h2>Our Menu</h2>
+  <p>Twelve kitchen staples loaded from Django's database. Filter by course below.</p>
+  <div class="filter-bar" role="group" aria-label="Filter menu by category">
+    {% for cat in categories %}
+      <button type="button" class="filter-btn {% if forloop.first %}active{% endif %}" data-filter="{{ cat }}">{{ cat }}</button>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid-3" id="menu-grid">
+  {% for item in items %}
+    <article class="card menu-card" data-category="{{ item.category }}">
+      <div class="card-top">
+        <span class="badge {% if item.is_veg %}veg{% else %}nonveg{% endif %}">{% if item.is_veg %}Veg{% else %}Non-Veg{% endif %}</span>
+        <span class="price">&#8377;{{ item.price_inr }}</span>
+      </div>
+      <h3>{{ item.name }}</h3>
+      <p class="meta">{{ item.category }}</p>
+      <p>{{ item.description }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

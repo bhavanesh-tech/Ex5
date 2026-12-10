@@ -1,0 +1,22 @@
+{% extends "restaurant/base.html" %}
+{% load static %}
+
+{% block title %}Spice Courtyard | Administration{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h2>Administration Team</h2>
+  <p>The six people running the kitchen, floor, beverage program, and supply chain.</p>
+</section>
+
+<section class="grid-3">
+  {% for person in staff %}
+    <article class="card staff-card">
+      <img src="{% static 'restaurant/images/'|add:person.photo_filename %}" alt="{{ person.name }}">
+      <h3>{{ person.name }}</h3>
+      <p class="role">{{ person.designation }}</p>
+      <p>{{ person.bio }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

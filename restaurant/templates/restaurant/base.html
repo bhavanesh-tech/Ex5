@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Spice Courtyard{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'restaurant/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Spice Courtyard</h1>
+      <p class="tagline">Wood-Fired South Indian Kitchen &bull; Mylapore, Chennai</p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-links">
+      <a href="{% url 'restaurant:home' %}" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+      <a href="{% url 'restaurant:menu' %}" class="{% if active_page == 'menu' %}active{% endif %}">Menu</a>
+      <a href="{% url 'restaurant:administration' %}" class="{% if active_page == 'administration' %}active{% endif %}">Administration</a>
+      <a href="{% url 'restaurant:contact' %}" class="{% if active_page == 'contact' %}active{% endif %}">Contact Us</a>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Spice Courtyard &bull; Designed by [Your Name]</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'restaurant/js/script.js' %}"></script>
+</body>
+</html>

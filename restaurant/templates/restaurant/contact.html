@@ -1,0 +1,43 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}Spice Courtyard | Contact Us{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h2>Contact Us</h2>
+  <p>Visit the courtyard, call for table holds, or send a message stored in Django.</p>
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <h3>Address &amp; Direct Details</h3>
+    <p><strong>Address:</strong> 42 Luz Church Road, Mylapore, Chennai, Tamil Nadu 600004</p>
+    <p><strong>Phone:</strong> +91 44 2498 3120</p>
+    <p><strong>Email:</strong> reservations@spicecourtyard.in</p>
+    <p><strong>Hours:</strong> Tue&ndash;Sun, 12:00 PM &ndash; 3:30 PM &amp; 6:30 PM &ndash; 10:30 PM</p>
+  </article>
+
+  <article class="card">
+    <h3>Send a Message</h3>
+    {% if submitted %}
+      <p class="notice success">Thank you. Your message has been saved.</p>
+    {% endif %}
+    {% if error %}
+      <p class="notice error">{{ error }}</p>
+    {% endif %}
+    <form method="post" class="contact-form" id="contact-form">
+      {% csrf_token %}
+      <label for="id_name">Name</label>
+      <input id="id_name" name="name" type="text" required>
+
+      <label for="id_email">Email</label>
+      <input id="id_email" name="email" type="email" required>
+
+      <label for="id_message">Message</label>
+      <textarea id="id_message" name="message" rows="4" required></textarea>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </article>
+</section>
+{% endblock %}
